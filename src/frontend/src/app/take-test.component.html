@@ -1,0 +1,94 @@
+<section class="accounts-page take-page">
+  <a class="back-link" routerLink="/tests">
+    {{ 'backTestsArrow' | t }}
+  </a>
+  @if (loading){
+  <div class="loading">
+    {{ 'preparingTest' | t }}
+  </div>
+  }
+  @else if (error && !test) {
+  <div class="notice">
+    {{ error | t }}<br>
+    <a routerLink="/tests">
+      {{ 'returnTests' | t }}
+    </a>
+  </div>
+  }
+  @else if (result) {
+  <div class="result-card">
+    <span class="result-star">✳</span>
+    <div class="eyebrow">
+      {{ 'testSubmitted' | t }}
+    </div>
+    <h1>
+      {{ 'testResultHeading' | t }} <em>{{ 'testResultAccent' | t }}</em>
+    </h1>
+    <p>
+      {{ 'testComplete' | t:result.test_title }}
+      @if (result.pending_review) {
+        {{ 'provisionalTest' | t }}
+      } @else {
+        {{ 'scoreRecorded' | t }}
+      }
+    </p>
+    <div class="score-value">
+      {{ result.score }}<small>%</small>
+    </div>
+    <a class="button button-dark" [routerLink]="['/attempts', result.attempt_id]">{{ 'viewAttempt' | t }} <span>&#8599;</span></a>
+    <a class="button button-quiet" routerLink="/tests">
+      {{ 'backMyTests' | t }}<span>↗</span>
+    </a>
+  </div>
+  }
+  @else if (test) {
+  <div class="take-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span> {{ 'takeTime' | t }}
+      </div>
+      <h1>
+        {{ test.test_title }}
+      </h1>
+    </div>
+    <div class="take-meta">
+      <span>{{ 'questionCount' | t:test.questions.length }}</span>
+      <span class="countdown" [class.countdown-low]="remainingSeconds <= 60">{{ 'timeLeft' | t:formattedTime }}</span>
+    </div>
+  </div>
+  <div class="question-list">
+    @for (question of test.questions; track question.question_id; let i = $index) {
+    <article class="question-card" [id]="'question-' + question.question_id">
+      <div class="question-heading">
+        <span class="question-number">{{ (i + 1).toString().padStart(2, '0') }}</span><span class="question-points">{{ 'pointCount' | t:question.points }}</span>
+      </div>
+      <h2>
+        {{ question.question_text }}
+      </h2>
+      @if (question.question_type === 'multiple_choice') {
+      <div class="option-list">
+        @for (option of question.options; track option.option_id) {
+        <label class="option-row" [class.option-selected]="selected[question.question_id] === option.option_id">
+          <input type="radio" [name]="'question-' + question.question_id" [value]="option.option_id" [checked]="selected[question.question_id] === option.option_id" [disabled]="saving || remainingSeconds === 0" (change)="choose(question.question_id, option.option_id)"><span class="option-check"></span><span>{{ option.option_text }}</span>
+        </label>
+        }
+      </div>
+      }
+      @else {<textarea class="answer-textarea" [value]="textAnswers[question.question_id] || ''" [disabled]="saving || remainingSeconds === 0" (input)="writeText(question.question_id, $event)" [placeholder]="'answerPlaceholder' | t"></textarea>
+      }
+    </article>
+    }
+  </div>
+  @if (error) {
+  <div class="form-error">
+    {{ error | t }}
+  </div>
+  }
+  <div class="submit-test-row">
+    <span>{{ 'autoSaveNotice' | t }}</span>
+    <button class="button button-dark" [disabled]="saving" (click)="submit()">
+      {{ saving ? ('submitting' | t) : ('submitTest' | t) }} <span>↗</span>
+    </button>
+  </div>
+  }
+</section>

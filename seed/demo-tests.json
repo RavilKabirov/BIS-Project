@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Basis Demo · Web Basics",
+    "description": "Two quick checks about browsers and the web.",
+    "difficulty": "beginner",
+    "questions": [
+      {"text": "Which protocol encrypts traffic between a browser and a website?", "options": ["HTTPS", "HTTP"], "correct": 0},
+      {"text": "Which language structures a web page?", "options": ["SQL", "HTML"], "correct": 1}
+    ]
+  },
+  {
+    "title": "Basis Demo · Данные и SQL",
+    "description": "Два вопроса с вариантами и один открытый ответ для проверки преподавателем.",
+    "difficulty": "intermediate",
+    "questions": [
+      {"text": "Какая команда SQL читает данные?", "options": ["UPDATE", "SELECT"], "correct": 1},
+      {"text": "Какой ключ однозначно определяет запись в таблице?", "options": ["Первичный ключ", "Внешний ключ"], "correct": 0},
+      {"text": "Объясните, для чего используется внешний ключ."}
+    ]
+  },
+  {
+    "title": "Basis Demo · Дерекқор тұтастығы",
+    "description": "Деректер тұтастығы бойынша жоғары деңгейдегі сұрақ.",
+    "difficulty": "advanced",
+    "questions": [
+      {"text": "Транзакцияның барлық әрекеті түгел орындалуын немесе түгел болдырылмауын қай қасиет қамтамасыз етеді?", "options": ["Атомарлық", "Оқшаулау"], "correct": 0}
+    ]
+  },
+  {
+    "title": "Basis Demo · Черновик",
+    "description": "A teacher-only test for the publication filter.",
+    "difficulty": "beginner",
+    "status": "draft",
+    "questions": [
+      {"text": "Which status makes a Basis test available to students?", "options": ["Draft", "Published"], "correct": 1}
+    ]
+  }
+]

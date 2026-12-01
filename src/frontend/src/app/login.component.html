@@ -1,0 +1,64 @@
+<section class="login-layout">
+  <div class="login-aside">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span> {{ 'loginEyebrow' | t }}
+    </div>
+    <h1>
+      {{ 'loginHead' | t }}<br><em>{{ 'loginHeadAccent' | t }}</em>
+    </h1>
+    <p>
+      {{ 'loginCopy' | t }}
+    </p>
+    <div class="aside-note">
+      <span>✳</span>
+      <div>
+        <b>{{ 'loginNote' | t }}</b><br>{{ 'loginNoteEnd' | t }}
+      </div>
+    </div>
+    <div class="aside-decoration">
+      ✳
+    </div>
+  </div>
+  <div class="login-panel">
+    <a class="back-link" routerLink="/">
+      {{ 'backHome' | t }}
+    </a>
+    <div class="login-form-wrap">
+      <span class="form-kicker">{{ 'welcome' | t }}</span>
+      <h2>
+        {{ 'goodToSeeYou' | t }}
+      </h2>
+      <p class="form-subtitle">
+        {{ 'loginSubtitle' | t }}
+      </p>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <label for="username">
+          {{ 'username' | t }}
+        </label>
+        <input id="username" formControlName="username" autocomplete="username" [placeholder]="'yourUsername' | t">
+        <label for="password">
+          {{ 'password' | t }}
+        </label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" [placeholder]="'yourPassword' | t">
+        <a class="forgot-link" routerLink="/forgot-password">{{ 'forgotQuestion' | t }}</a>
+        @if (error){
+        <div class="form-error">
+          {{ error | t }}
+        </div>
+        }
+        <button class="button button-dark submit-button" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? ('checking' | t) : ('signIn' | t) }} <span>↗</span>
+        </button>
+      </form>
+      <div class="form-footnote">
+        <span class="footnote-dot"></span> {{ 'loginPrivate' | t }}
+      </div>
+    </div>
+    <div class="login-bottom">
+      {{ 'newToBasis' | t }}
+      <a routerLink="/register">
+        {{ 'createStudentAccount' | t }}
+      </a>
+    </div>
+  </div>
+</section>

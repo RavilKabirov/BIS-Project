@@ -1,0 +1,53 @@
+.record-list, .record-form {
+  display: grid;
+  gap: 14px;
+}
+
+.record-card, .record-form {
+  background: #fbfcf9;
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+
+.record-card h2, .record-form h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.record-row, .record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.record-row { justify-content: space-between; }
+.record-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.record-form { margin-bottom: 20px; }
+.record-form label { display: grid; gap: 6px; }
+.record-form input, .record-form textarea {
+  background: white;
+  border: 1px solid var(--line);
+  color: inherit;
+  padding: 8px;
+  font: inherit;
+}
+.record-form .button { justify-self: start; }
+.material-file {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.material-file label {
+  flex-basis: 100%;
+}
+
+.material-file input[type="file"] {
+  display: none;
+}
+
+.material-file span {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,154 @@
+<section class="accounts-page create-page">
+  <a class="back-link" routerLink="/teacher/tests">
+    {{ 'backTeacherTests' | t }}
+  </a>
+  <div class="create-heading">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span> {{ 'buildTest' | t }}
+    </div>
+    <h1>
+      {{ testId ? ('editTest' | t) : ('createNewTest' | t) }}
+    </h1>
+    <p>
+      {{ 'createTestIntro' | t }}
+    </p>
+  </div>
+  @if (loading) {
+    <div class="loading">{{ 'loadingTest' | t }}</div>
+  } @else if (loadFailed) {
+    <div class="notice">{{ error | t }}</div>
+  } @else {
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <section class="create-section">
+      <div class="create-section-title">
+        <span>01</span>
+        <div>
+          <h2>
+            {{ 'testBasics' | t }}
+          </h2>
+          <p>
+            {{ 'testBasicsCopy' | t }}
+          </p>
+        </div>
+      </div>
+      <div class="create-fields">
+        <label>
+          {{ 'testTitle' | t }}<input formControlName="title" [placeholder]="'sampleTestTitle' | t">
+        </label>
+        <label>
+          {{ 'description' | t }}<textarea formControlName="description" [placeholder]="'testDescriptionHint' | t"></textarea>
+        </label>
+        <label>
+          {{ 'difficulty' | t }}
+          <select formControlName="difficulty">
+            <option value="beginner">{{ 'beginner' | t }}</option>
+            <option value="intermediate">{{ 'intermediate' | t }}</option>
+            <option value="advanced">{{ 'advanced' | t }}</option>
+          </select>
+        </label>
+        <label>
+          {{ 'allowedAttempts' | t }}
+          <input type="number" min="1" max="20" formControlName="max_attempts">
+        </label>
+        <label>
+          {{ 'status' | t }}
+          <select formControlName="status">
+            <option value="published">{{ 'published' | t }}</option>
+            <option value="draft">{{ 'draft' | t }}</option>
+          </select>
+        </label>
+        <label class="time-label">
+          {{ 'timeLimit' | t }}
+          <div class="time-input">
+            <input type="number" min="1" max="300" formControlName="time_limit_minutes"><span>{{ 'minutes' | t }}</span>
+          </div>
+        </label>
+      </div>
+    </section>
+    <section class="create-section">
+      <div class="create-section-title">
+        <span>02</span>
+        <div>
+          <h2>
+            {{ 'questions' | t }}
+          </h2>
+          <p>
+            {{ 'createQuestionsCopy' | t }}
+          </p>
+        </div>
+      </div>
+      <div class="question-editor">
+        <div class="ai-box">
+          <strong>{{ 'aiGenerateQuestions' | t }}</strong>
+          <div class="ai-row">
+            <input [value]="aiTopic" (input)="aiTopic = $any($event.target).value" [placeholder]="'aiTopicHint' | t">
+            <input type="number" min="1" max="10" [value]="aiCount" (input)="aiCount = +$any($event.target).value"
+              [attr.aria-label]="'aiQuestionCount' | t" class="ai-count">
+            <button type="button" class="button button-dark" (click)="generateWithAi()" [disabled]="aiLoading">
+              {{ aiLoading ? ('generating' | t) : ('generate' | t) }}
+            </button>
+          </div>
+          @if (aiError) { <div class="notice">{{ aiError | t }}</div> }
+          <small>{{ 'aiGenerateHint' | t }}</small>
+        </div>
+        <div formArrayName="questions" class="create-question-list">
+          @for (group of questions.controls; track group; let i = $index) {
+          <article class="create-question" [formGroupName]="i">
+            <div class="create-question-top">
+              <span>{{ 'questionNumber' | t:(i + 1).toString().padStart(2, '0') }}</span> @if (questions.length > 1){
+              <button type="button" class="remove-question" (click)="removeQuestion(i)">
+                {{ 'removeQuestion' | t }}
+              </button>
+              }
+            </div>
+            <label>
+              {{ 'questionText' | t }}<textarea formControlName="text" [placeholder]="'questionPlaceholder' | t"></textarea>
+            </label>
+            <div class="create-fields">
+              <label>{{ 'answerType' | t }}
+                <select formControlName="question_type" (change)="setQuestionType(i)">
+                  <option value="multiple_choice">{{ 'multipleChoice' | t }}</option>
+                  <option value="text">{{ 'openAnswer' | t }}</option>
+                </select>
+              </label>
+              <label>{{ 'pointsLabel' | t }} <input type="number" min="0" max="9999" formControlName="points"></label>
+            </div>
+            @if (group.controls.question_type.value === 'multiple_choice') {
+              <div class="answers-label">{{ 'answerOptions' | t }} <small>{{ 'chooseCorrect' | t }}</small></div>
+              <div class="create-options" formArrayName="options">
+                @for (option of group.controls.options.controls; track option; let j = $index) {
+                  <div class="create-option">
+                    <input type="radio" [name]="'correct-' + i" [attr.aria-label]="'markCorrectOption' | t:(j + 1)"
+                      [checked]="group.controls.correct.value === j" (change)="group.controls.correct.setValue(j)">
+                    <textarea class="option-input" rows="2" [formControlName]="j"
+                      [attr.aria-label]="'numberedOption' | t:(j + 1)"></textarea>
+                    @if (group.controls.options.length > 2) {
+                      <button type="button" class="remove-question" (click)="removeOption(i, j)">{{ 'remove' | t }}</button>
+                    }
+                  </div>
+                }
+              </div>
+              <button class="add-question" type="button" (click)="addOption(i)">{{ 'addOption' | t }}</button>
+            }
+          </article>
+          }
+        </div>
+        <button class="add-question" type="button" (click)="addQuestion()">
+          {{ 'addAnotherQuestion' | t }}
+        </button>
+      </div>
+    </section>
+    @if (error) {
+    <div class="notice">
+      {{ error | t }}
+    </div>
+    }
+    <div class="create-submit">
+
+      <button class="button button-dark" type="submit" [disabled]="saving">
+        {{ saving ? ('saving' | t) : ('saveTest' | t) }} <span>↗</span>
+      </button>
+    </div>
+  </form>
+  }
+</section>

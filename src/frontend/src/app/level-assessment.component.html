@@ -1,0 +1,48 @@
+<section class="accounts-page level-check-page">
+  <a class="back-link" routerLink="/tests">{{ 'backMyTestsArrow' | t }}</a>
+  <div class="level-check-heading">
+    <div class="eyebrow"><span class="eyebrow-line"></span> {{ 'placementEyebrow' | t }}</div>
+    <h1>{{ 'placementHeading' | t }} <em>{{ 'placementAccent' | t }}</em></h1>
+    <p>{{ 'placementIntro' | t }}</p>
+  </div>
+
+  @if (loading) {
+  <div class="loading">{{ 'preparingQuestions' | t }}</div>
+  }
+  @else if (error && !assessment) {
+  <div class="notice">{{ error | t }}<br><a routerLink="/tests">{{ 'backTests' | t }}</a></div>
+  }
+  @else if (result) {
+  <div class="level-result-card">
+    <span class="level-result-icon">✳</span>
+    <div class="eyebrow">{{ 'startingLevel' | t }}</div>
+    <h2>{{ difficultyLabels[result.level] | t }}</h2>
+    <p>{{ 'placementScore' | t:result.score:result.total }}</p>
+    <a class="button button-dark" routerLink="/tests">{{ 'exploreTests' | t }} <span>↗</span></a>
+  </div>
+  }
+  @else if (assessment) {
+  <div class="level-check-note">{{ 'placementNote' | t }}</div>
+  <div class="level-question-list">
+    @for (question of assessment.questions; track question.question_id; let i = $index) {
+    <article class="level-question-card" [id]="'level-question-' + question.question_id">
+      <div class="level-question-meta"><span>{{ 'questionNumber' | t:(i + 1).toString().padStart(2, '0') }}</span><span>{{ difficultyLabels[question.difficulty] | t }}</span></div>
+      <h2>{{ question.question_text }}</h2>
+      <div class="level-option-list">
+        @for (option of question.options; track option.option_id) {
+        <label class="level-option" [class.level-option-selected]="selected[question.question_id] === option.option_id">
+          <input type="radio" [name]="'level-' + question.question_id" [checked]="selected[question.question_id] === option.option_id" [disabled]="saving" (change)="choose(question.question_id, option.option_id)">
+          <span class="level-option-dot"></span><span>{{ option.option_text }}</span>
+        </label>
+        }
+      </div>
+    </article>
+    }
+  </div>
+  @if (error) { <div class="form-error">{{ error | t }}</div> }
+  <div class="level-submit-row">
+    <span>{{ 'fiveAnswers' | t }}</span>
+    <button class="button button-dark" [disabled]="saving" (click)="submit()">{{ saving ? ('checking' | t) : ('showLevel' | t) }} <span>↗</span></button>
+  </div>
+  }
+</section>

@@ -1,0 +1,189 @@
+.achievements-page {
+  min-height: calc(100vh - 130px);
+}
+
+.achievements-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.achievements-heading h1 {
+  max-width: 580px;
+  margin: 17px 0 9px;
+  font-size: 43px;
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.achievements-heading h1 em {
+  color: #759080;
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+}
+
+.xp-summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 175px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  background: #fbfcf9;
+}
+
+.xp-star {
+  color: #b98d68;
+  font-size: 23px;
+}
+
+.xp-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.xp-summary b {
+  font: 500 18px 'Playfair Display', serif;
+}
+
+.xp-summary small {
+  color: #929d94;
+  font-size: 8px;
+}
+
+.achievement-progress {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 19px;
+  color: #849187;
+  font-size: 9px;
+}
+
+.achievement-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e8ece6;
+}
+
+.achievement-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #718e78;
+  transition: width 300ms ease;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.achievement-card {
+  min-height: 190px;
+  padding: 17px 18px;
+  border: 1px solid #dfe7dd;
+  background: #fbfcf9;
+}
+
+.achievement-locked {
+  border-color: var(--line);
+  background: #f2f4ef;
+}
+
+.achievement-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.achievement-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9efe6;
+  font-size: 18px;
+}
+
+.achievement-locked .achievement-icon {
+  background: #e8eae5;
+  filter: grayscale(1);
+}
+
+.achievement-xp {
+  color: #9c805e;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.achievement-locked .achievement-xp {
+  color: #a2aaa2;
+}
+
+.achievement-card h2 {
+  margin: 15px 0 5px;
+  font: 500 17px 'Playfair Display', serif;
+  color: #344c3e;
+}
+
+.achievement-card p {
+  min-height: 28px;
+  margin: 0 0 14px;
+  color: #89948c;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.achievement-locked h2 {
+  color: #7e8980;
+}
+
+.achievement-earned,
+.achievement-progress-label {
+  color: #708875;
+  font-size: 8px;
+}
+
+.achievement-progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: #929b93;
+}
+
+.small-track {
+  height: 4px;
+}
+
+.achievement-locked .small-track span {
+  background: #aab7a8;
+}
+
+@media (max-width: 760px) {
+  .achievements-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .achievements-heading h1 {
+    font-size: 35px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+}

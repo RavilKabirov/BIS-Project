@@ -1,0 +1,51 @@
+<section class="accounts-page achievements-page">
+  <div class="achievements-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> {{ 'achievementEyebrow' | t }}</div>
+      <h1>{{ 'achievementHeading' | t }} <em>{{ 'achievementAccent' | t }}</em></h1>
+      <p class="accounts-intro">{{ 'achievementIntro' | t }}</p>
+    </div>
+    @if (summary) {
+      <div class="xp-summary">
+        <span class="xp-star">✳</span>
+        <div><b>{{ summary.xp_total }} XP</b><small>{{ 'earnedXp' | t }}</small></div>
+      </div>
+    }
+  </div>
+
+  @if (loading) {
+    <div class="loading">{{ 'loadingAchievements' | t }}</div>
+  } @else if (error) {
+    <div class="notice">{{ error | t }}</div>
+  } @else if (summary) {
+    <div class="achievement-progress">
+      <span>{{ 'unlockedCount' | t:summary.unlocked_count:summary.total_count }}</span>
+      <div class="achievement-track"><span [style.width.%]="progressPercent(summary.unlocked_count, summary.total_count)"></span></div>
+      <span>{{ progressPercent(summary.unlocked_count, summary.total_count) }}%</span>
+    </div>
+
+    <div class="achievement-grid">
+      @for (achievement of summary.achievements; track achievement.code) {
+        <article class="achievement-card" [class.achievement-locked]="!achievement.unlocked">
+          <div class="achievement-topline">
+            <span class="achievement-icon">{{ achievement.unlocked ? achievement.icon : '🔒' }}</span>
+            <span class="achievement-xp">{{ achievement.xp_reward }} XP</span>
+          </div>
+          @let labels = achievementLabels[achievement.code];
+          <h2>{{ labels ? (labels[0] | t) : achievement.title }}</h2>
+          <p>{{ labels ? (labels[1] | t) : achievement.description }}</p>
+          @if (achievement.unlocked) {
+            <div class="achievement-earned">✳ &nbsp; {{ 'earnedOn' | t:(achievement.unlocked_at | localDate) }}</div>
+          } @else {
+            <div class="achievement-progress-label">
+              <span>{{ 'progress' | t }}</span><span>{{ achievement.progress }} / {{ achievement.target }}</span>
+            </div>
+            <div class="achievement-track small-track">
+              <span [style.width.%]="progressPercent(achievement.progress, achievement.target)"></span>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

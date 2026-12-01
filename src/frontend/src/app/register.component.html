@@ -1,0 +1,93 @@
+<section class="login-layout register-layout">
+  <div class="login-aside">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span> {{ 'registerEyebrow' | t }}
+    </div>
+    <h1>
+      {{ 'registerHead' | t }}<br><em>{{ 'registerHeadAccent' | t }}</em>
+    </h1>
+    <p>
+      {{ 'registerCopy' | t }}
+    </p>
+    <div class="aside-note">
+      <span>✳</span>
+      <div>
+        <b>{{ 'registerNote' | t }}</b><br>{{ 'registerNoteEnd' | t }}
+      </div>
+    </div>
+    <div class="aside-decoration">
+      ✳
+    </div>
+  </div>
+  <div class="login-panel register-panel">
+    <a class="back-link" routerLink="/">
+      {{ 'backHome' | t }}
+    </a>
+    <div class="login-form-wrap">
+      <span class="form-kicker">{{ 'freshStart' | t }}</span>
+      <h2>
+        {{ 'makeItYours' | t }}
+      </h2>
+      <p class="form-subtitle">
+      {{ 'registerSubtitle' | t }}
+      </p>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="name-fields">
+          <div>
+            <label for="firstName">
+              {{ 'firstName' | t }}
+            </label>
+            <input id="firstName" formControlName="first_name" autocomplete="given-name" [placeholder]="'firstName' | t">
+          </div>
+          <div>
+            <label for="lastName">
+              {{ 'lastName' | t }}
+            </label>
+            <input id="lastName" formControlName="last_name" autocomplete="family-name" [placeholder]="'lastName' | t">
+          </div>
+        </div>
+        <label for="regUsername">
+          {{ 'username' | t }}
+        </label>
+        <input id="regUsername" formControlName="username" autocomplete="username" [placeholder]="'chooseUsername' | t">
+        <label for="email">
+          {{ 'email' | t }}
+        </label>
+        <input id="email" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com">
+        <label for="accountRole">{{ 'registerAs' | t }}</label>
+        <select id="accountRole" formControlName="role">
+          <option value="student">{{ 'student' | t }}</option>
+          <option value="teacher">{{ 'teacher' | t }}</option>
+        </select>
+        @if (form.controls.role.value === 'teacher') {
+        <label for="teacherCode">{{ 'teacherInvitation' | t }}</label>
+        <input id="teacherCode" type="password" formControlName="teacher_code" autocomplete="off" [placeholder]="'enterInvitation' | t">
+        }
+        <label for="regPassword">
+          {{ 'password' | t }}<span class="label-hint">{{ 'passwordMinHint' | t }}</span>
+        </label>
+        <input id="regPassword" type="password" formControlName="password" autocomplete="new-password" [placeholder]="'createPassword' | t">
+        <label for="confirmPassword">
+          {{ 'confirmPassword' | t }}
+        </label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password" [placeholder]="'repeatPassword' | t"> @if (error){
+        <div class="form-error">
+          {{ error | t }}
+        </div>
+        }
+        <button class="button button-dark submit-button" type="submit" [disabled]="form.invalid || loading">
+          {{ loading ? ('creatingAccount' | t) : ('createAccount' | t) }} <span>↗</span>
+        </button>
+      </form>
+      <div class="form-footnote">
+        <span class="footnote-dot"></span> {{ 'registerCodeNote' | t }}
+      </div>
+    </div>
+    <div class="login-bottom">
+      {{ 'alreadyAccount' | t }}
+      <a routerLink="/login">
+        {{ 'signInArrow' | t }}
+      </a>
+    </div>
+  </div>
+</section>

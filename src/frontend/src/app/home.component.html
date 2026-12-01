@@ -1,0 +1,121 @@
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span> {{ 'homeEyebrow' | t }}
+    </div>
+    <h1>
+      {{ 'homeHeadline' | t }}<br><em>{{ 'homeHeadlineAccent' | t }}</em>
+    </h1>
+    <p class="hero-description">
+      {{ 'homeDescription' | t }}
+    </p>
+    <div class="hero-actions">
+      <a class="button button-dark" [routerLink]="auth.isLoggedIn ? (auth.user?.role === 'teacher' ? '/teacher/tests' : '/tests') : '/register'">
+        {{ auth.isLoggedIn ? ('openClassroom' | t) : ('createAnAccount' | t) }} <span>↗</span>
+      </a>
+      <a class="text-link" href="#about">
+        {{ 'aboutUs' | t }}<span>↓</span>
+      </a>
+    </div>
+    <div class="hero-note">
+      <div class="avatar-stack">
+        <i>A</i><i>M</i><i>S</i>
+      </div>
+      <span>{{ 'homeNoteStart' | t }}<br>{{ 'homeNoteEnd' | t }}</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-topline">
+      <span>{{ 'homeArtEyebrow' | t }}</span><span>01 — 03</span>
+    </div>
+    <div class="art-orbit orbit-one">
+    </div>
+    <div class="art-orbit orbit-two">
+    </div>
+    <div class="art-orbit orbit-three">
+    </div>
+    <div class="art-core">
+      <span class="core-star">✳</span><span class="core-word">{{ 'homeArtStart' | t }}<br>{{ 'homeArtMiddle' | t }}<br><em>{{ 'homeArtEnd' | t }}</em></span><span class="core-caption">{{ 'homeArtCaption' | t }}</span>
+    </div>
+    <div class="art-chip chip-one">
+      <span class="chip-icon">↗</span><span><b>{{ 'homeChipCuriosity' | t }}</b><br>{{ 'homeChipSpent' | t }}</span>
+    </div>
+    <div class="art-chip chip-two">
+      <span class="chip-number">03</span><span><b>{{ 'homeChipRoom' | t }}</b><br>{{ 'homeChipBetter' | t }}</span>
+    </div>
+    <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span><span class="art-caption">{{ 'homeArtNext' | t }}</span>
+  </div>
+</section>
+<section class="ticker">
+  <span>{{ 'homeTickerLearn' | t }}</span><i>✳</i><span>{{ 'homeTickerTeach' | t }}</span><i>✳</i><span>{{ 'homeTickerGrow' | t }}</span><i>✳</i><span>{{ 'homeTickerLearn' | t }}</span>
+</section>
+<section id="about" class="features">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span> {{ 'homeFeaturesEyebrow' | t }}
+      </div>
+      <h2>
+        {{ 'homeFeaturesHead' | t }}<br><em>{{ 'homeFeaturesAccent' | t }}</em>
+      </h2>
+    </div>
+    <p>
+      {{ 'homeFeaturesCopy' | t }}
+    </p>
+  </div>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <span class="feature-index">{{ 'homeFeatureLearn' | t }}</span>
+      <div class="feature-icon sage">
+        ✳
+      </div>
+      <h3>
+        {{ 'homeLearnHeading' | t }}
+      </h3>
+      <p>
+        {{ 'homeLearnCopy' | t }}
+      </p>
+      <span class="feature-arrow">↗</span>
+    </article>
+    <article class="feature-card">
+      <span class="feature-index">{{ 'homeFeatureTeach' | t }}</span>
+      <div class="feature-icon peach">
+        ↗
+      </div>
+      <h3>
+        {{ 'homeTeachHeading' | t }}
+      </h3>
+      <p>
+        {{ 'homeTeachCopy' | t }}
+      </p>
+      <span class="feature-arrow">↗</span>
+    </article>
+    <article class="feature-card">
+      <span class="feature-index">{{ 'homeFeatureGrow' | t }}</span>
+      <div class="feature-icon lavender">
+        ◌
+      </div>
+      <h3>
+        {{ 'homeGrowHeading' | t }}
+      </h3>
+      <p>
+        {{ 'homeGrowCopy' | t }}
+      </p>
+      <span class="feature-arrow">↗</span>
+    </article>
+  </div>
+</section>
+<section class="closing">
+  <span class="closing-star">✳</span>
+  <div>
+    <div class="eyebrow">
+      {{ 'homeClosingEyebrow' | t }}
+    </div>
+    <h2>
+      {{ 'homeClosing' | t }} <em>{{ 'homeClosingAccent' | t }}</em>
+    </h2>
+  </div>
+  <a class="button button-dark" [routerLink]="auth.isLoggedIn ? (auth.user?.role === 'teacher' ? '/teacher/tests' : '/tests') : '/register'">
+    {{ 'comeIn' | t }}<span>↗</span>
+  </a>
+</section>

@@ -1,0 +1,40 @@
+<section class="accounts-page">
+  <a class="back-link"
+    [routerLink]="teacher && attempt ? ['/teacher/tests', attempt.test, 'attempts'] : teacher ? '/teacher/tests' : '/attempts'">
+    {{ 'backAttempts' | t }}
+  </a>
+  @if (error) { <p class="notice" role="alert">{{ error | t }}</p> }
+  @if (loading) {
+    <p class="loading">{{ 'loadingAttempt' | t }}</p>
+  } @else if (attempt) {
+    @let result = attempt;
+    <h1>{{ result.test_title }}</h1>
+    <p>{{ result.student.username }} &middot; {{ result.submitted_at | localDate:'dateTime' }} &middot; {{ result.score }}%</p>
+    @if (result.pending_review) {
+      <p class="notice">{{ 'provisionalResult' | t:result.pending_review }}</p>
+    }
+    <div class="record-list">
+      @for (question of result.questions; track question.question_id) {
+        @let answer = result.answers[question.question_id];
+        <article class="record-card">
+          <h2>{{ question.question_text }}</h2>
+          <p class="record-answer">{{ answerText(question, answer) || ('unanswered' | t) }}</p>
+          @if (answer && (answer.selected_option || answer.answer_text?.trim())) {
+            <p>
+              {{ answer.is_correct === null ? ('awaitingGrading' | t) : answer.is_correct ? ('correct' | t) : ('incorrect' | t) }}
+              &middot; {{ 'pointFraction' | t:answer.points_awarded:question.points }}
+            </p>
+          } @else {
+            <p>{{ 'pointFraction' | t:0:question.points }}</p>
+          }
+          @if (teacher && question.question_type === 'text' && answer && answer.answer_text?.trim()) {
+            <div class="record-actions">
+              <button class="button button-dark" [disabled]="saving" (click)="grade(answer, true)">{{ 'markCorrect' | t }}</button>
+              <button class="button button-quiet" [disabled]="saving" (click)="grade(answer, false)">{{ 'markIncorrect' | t }}</button>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

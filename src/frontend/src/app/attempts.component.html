@@ -1,0 +1,26 @@
+<section class="accounts-page">
+  <a class="back-link" [routerLink]="testId ? '/teacher/tests' : '/tests'">{{ 'backTests' | t }}</a>
+  <h1>{{ testId ? ('studentResults' | t) : ('attemptHistory' | t) }}</h1>
+  @if (loading) {
+    <p class="loading">{{ 'loadingAttempts' | t }}</p>
+  } @else if (error) {
+    <p class="notice" role="alert">{{ error | t }}</p>
+  } @else if (!attempts.length) {
+    <p class="notice">{{ 'noAttempts' | t }}</p>
+  }
+  <div class="record-list">
+    @for (attempt of attempts; track attempt.attempt_id) {
+      <article class="record-card record-row">
+        <div>
+          <h2>{{ attempt.test_title }}</h2>
+          <p>
+            @if (testId) { {{ attempt.student.username }} &middot; }
+            {{ attempt.submitted_at | localDate:'dateTime' }} &middot; {{ attempt.score }}%
+            @if (attempt.pending_review) { &middot; {{ 'awaitingCount' | t:attempt.pending_review }} }
+          </p>
+        </div>
+        <a class="button button-dark" [routerLink]="['/attempts', attempt.attempt_id]">{{ 'viewAttempt' | t }}</a>
+      </article>
+    }
+  </div>
+</section>

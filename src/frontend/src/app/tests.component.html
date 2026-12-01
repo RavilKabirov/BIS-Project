@@ -1,0 +1,144 @@
+<section class="accounts-page tests-page">
+  <div class="accounts-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span> {{ isTeacher ? ('teacherCatalog' | t) : ('studentCatalog' | t) }}
+      </div>
+      <h1>
+        {{ isTeacher ? ('teacherCatalogHead' | t) : ('studentCatalogHead' | t) }} <em>{{ isTeacher ? ('teacherCatalogAccent' | t) : ('studentCatalogAccent' | t) }}</em>
+      </h1>
+      <p class="accounts-intro">
+        {{ isTeacher ? ('teacherCatalogIntro' | t) : ('studentCatalogIntro' | t) }}
+      </p>
+    </div>
+    @if (isTeacher) {
+    <a class="button button-dark" routerLink="/teacher/tests/create">
+      {{ 'createATest' | t }}<span>↗</span>
+    </a>
+    }
+  </div>
+  @if (!isTeacher) {
+  <div class="level-banner">
+    <div>
+      <span class="eyebrow">{{ 'yourLevel' | t }}</span>
+      <strong>{{ proficiencyLabels[proficiencyLevel] | t }}</strong>
+      <a routerLink="/attempts">{{ 'attemptHistory' | t }}</a>
+    </div>
+    <p>{{ 'placementCopy' | t }}</p>
+    <a class="button button-dark" routerLink="/level-assessment">{{ proficiencyLevel === 'unknown' ? ('findMyLevel' | t) : ('retakePlacement' | t) }} <span>↗</span></a>
+  </div>
+  }
+  <form class="test-filters" [formGroup]="filters" [attr.aria-label]="'searchFilters' | t" (ngSubmit)="$event.preventDefault()">
+    <div class="filter-field">
+      <label for="catalog-search">{{ 'searchByTitle' | t }}</label>
+      <input id="catalog-search" type="search" formControlName="search" maxlength="150" [placeholder]="'enterTestTitle' | t">
+    </div>
+    <div class="filter-field">
+      <label for="catalog-difficulty">{{ 'difficulty' | t }}</label>
+      <select id="catalog-difficulty" formControlName="difficulty">
+        <option value="">{{ 'allDifficulties' | t }}</option>
+        @for (difficulty of difficulties; track difficulty) {
+          <option [value]="difficulty">{{ difficultyLabels[difficulty] | t }}</option>
+        }
+      </select>
+    </div>
+    @if (isTeacher) {
+      <div class="filter-field">
+        <label for="catalog-status">{{ 'status' | t }}</label>
+        <select id="catalog-status" formControlName="status">
+          <option value="">{{ 'allStatuses' | t }}</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ statusLabels[status] | t }}</option>
+          }
+        </select>
+      </div>
+    }
+    <button type="button" class="button button-quiet" [disabled]="!filtersActive" (click)="clearFilters()">
+      {{ 'clearFilters' | t }}
+    </button>
+  </form>
+  @if (attemptsError) {
+    <div class="notice" role="alert">{{ attemptsError | t }}</div>
+  }
+  @if (loading) {
+  <div class="loading" role="status">
+    {{ 'loadingTests' | t }}
+  </div>
+  }
+  @else if (error) {
+  <div class="notice" role="alert">
+    {{ error | t }}
+  </div>
+  }
+  @else if (!tests.length && filtersActive) {
+    <div class="empty-state" role="status">
+      <h2>{{ 'noMatches' | t }}</h2>
+      <p>{{ 'adjustFilters' | t }}</p>
+    </div>
+  }
+  @else if (!tests.length) {
+  <div class="empty-state">
+    <span>✳</span>
+    <h2>
+      {{ isTeacher ? ('emptyTeacherHeading' | t) : ('emptyStudentHeading' | t) }}
+    </h2>
+    <p>
+      {{ isTeacher ? ('emptyTeacherCopy' | t) : ('emptyStudentCopy' | t) }}
+    </p>
+    @if (isTeacher) {
+    <a class="button button-dark" routerLink="/teacher/tests/create">
+      {{ 'firstTest' | t }}<span>↗</span>
+    </a>
+    }
+  </div>
+  }
+  @else {
+  <p class="test-result-count" role="status">{{ 'testCount' | t:tests.length }}</p>
+  <div class="test-grid">
+    @for (test of tests; track test.test_id) {
+    <article class="test-card">
+      <div class="test-card-top">
+        <span class="test-index">{{ 'testCardLabel' | t }} &nbsp;·&nbsp;{{ test.test_id.toString().padStart(3, '0') }}</span>
+        <span class="test-status" [class.status-draft]="test.status === 'draft'">{{ difficultyLabels[test.difficulty] | t }}</span>
+      </div>
+      <div class="test-symbol">
+        ✳
+      </div>
+      <h2>
+        {{ test.title }}
+      </h2>
+      <p>
+        {{ test.description || ('testDefaultDescription' | t) }}
+      </p>
+      <div class="test-meta">
+        <span>{{ 'questionCount' | t:test.questions.length }}</span><span>{{ 'minuteCount' | t:test.time_limit_minutes }}</span>
+      </div>
+      @if (isTeacher) {
+        <p>{{ 'maxAttemptCount' | t:test.max_attempts }} · {{ statusLabels[test.status] | t }}</p>
+        <div class="test-actions">
+          <a class="button button-quiet" [routerLink]="['/teacher/tests', test.test_id, 'edit']">{{ 'edit' | t }}</a>
+          <a class="button button-dark" [routerLink]="['/teacher/tests', test.test_id, 'attempts']">{{ 'attempts' | t }}</a>
+          <button type="button" class="button button-quiet" (click)="getAdvice(test.test_id)" [disabled]="adviceLoading[test.test_id]">
+            {{ adviceLoading[test.test_id] ? ('thinking' | t) : ('aiAdvice' | t) }}
+          </button>
+        </div>
+        @if (adviceErrors[test.test_id]) {
+          <div class="ai-advice" role="alert">{{ adviceErrors[test.test_id] | t }}</div>
+        } @else if (advice[test.test_id]) {
+          <div class="ai-advice" aria-live="polite">{{ advice[test.test_id] }}</div>
+        }
+      } @else if (attemptsLoaded) {
+        <p>{{ 'usedAttemptCount' | t:attemptsUsed(test.test_id):test.max_attempts }}</p>
+        @if (canResume(test.test_id) || attemptsUsed(test.test_id) < test.max_attempts) {
+          <a class="button button-dark test-link" [routerLink]="['/tests', test.test_id]">
+            {{ canResume(test.test_id) ? ('resumeTest' | t) : attemptsUsed(test.test_id) ? ('retryTest' | t) : ('startTest' | t) }}
+          </a>
+        } @else {
+          <div class="test-complete">{{ 'attemptLimit' | t }}</div>
+        }
+      }
+    </article>
+    }
+  </div>
+  }
+</section>

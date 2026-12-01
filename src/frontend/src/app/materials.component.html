@@ -1,0 +1,39 @@
+<section class="accounts-page">
+  <h1>{{ 'studyMaterials' | t }}</h1>
+  @if (teacher) {
+    <form class="record-form" [formGroup]="form" (ngSubmit)="upload(file)">
+      <h2>{{ 'uploadMaterialHeading' | t }}</h2>
+      <label>{{ 'title' | t }} <input formControlName="title" maxlength="150" required></label>
+      <label>{{ 'description' | t }} <textarea formControlName="description"></textarea></label>
+      <div class="material-file">
+        <label for="material-file">{{ 'materialFile' | t }}</label>
+        <input #file id="material-file" type="file" accept=".pdf,.docx,.pptx,.txt" (change)="fileName = file.files?.[0]?.name ?? ''">
+        <button type="button" class="button button-quiet" (click)="file.click()">{{ 'chooseFile' | t }}</button>
+        <span aria-live="polite">{{ fileName || ('noFileChosen' | t) }}</span>
+      </div>
+      <button type="submit" class="button button-dark" [disabled]="uploading">
+        {{ uploading ? ('uploading' | t) : ('uploadMaterial' | t) }}
+      </button>
+    </form>
+  }
+  @if (error) { <p class="notice" role="alert">{{ error | t }}</p> }
+  @if (loading) {
+    <p class="loading">{{ 'loadingMaterials' | t }}</p>
+  } @else if (showEmptyState) {
+    <p class="notice">{{ 'noMaterials' | t }}</p>
+  }
+  <div class="record-list">
+    @for (material of materials; track material.id) {
+      <article class="record-card record-row">
+        <div>
+          <h2>{{ material.title }}</h2>
+          @if (material.description) { <p class="record-answer">{{ material.description }}</p> }
+          <p>{{ material.original_name }} &middot; {{ material.uploaded_by }} &middot; {{ material.uploaded_at | localDate }}</p>
+        </div>
+        <button class="button button-dark" [disabled]="downloading !== null" (click)="download(material)">
+          {{ downloading === material.id ? ('downloading' | t) : ('download' | t) }}
+        </button>
+      </article>
+    }
+  </div>
+</section>

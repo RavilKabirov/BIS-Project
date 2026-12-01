@@ -1,0 +1,7 @@
+Basis demo study notes
+
+A primary key uniquely identifies a row in a table. A foreign key refers to a row
+in another table, so records in the two tables can be related. SELECT reads data.
+
+In a transaction, atomicity means all changes succeed together or all are rolled
+back. Isolation describes how concurrent transactions interact.

@@ -1,0 +1,90 @@
+<section class="accounts-page">
+  <div class="accounts-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span> {{ 'yourSpace' | t }}
+      </div>
+      <h1>
+        {{ 'accountsHead' | t }} <em>{{ 'accountsHeadAccent' | t }}</em>
+      </h1>
+      <p class="accounts-intro">
+        {{ 'accountsIntro' | t }}
+      </p>
+    </div>
+    <span class="account-count">{{ accounts.length ? ('memberCount' | t:accounts.length) : ('yourAccount' | t) }}</span>
+  </div>
+  @if (error) {
+  <div class="notice">
+    {{ error | t }}
+  </div>
+  }
+  @else if (loading) {
+  <div class="loading">
+    {{ 'loadingAccount' | t }}
+  </div>
+  }
+  @else if (me) {
+  <article class="profile-card">
+    <div class="profile-cover">
+      <span class="cover-mark">b.</span><span class="cover-note">{{ 'profileCover' | t }} &nbsp; ✳</span>
+    </div>
+    <div class="profile-main">
+      <div class="profile-avatar">
+        {{ initials(me) }}
+      </div>
+      <div class="profile-details">
+        <span class="profile-role">{{ (me.role === 'teacher' ? 'teacherAccount' : 'studentAccount') | t }}</span>
+        <h2>
+          {{ name(me) }}
+        </h2>
+        <p>
+          &#64;{{ me.username }} &nbsp;·&nbsp;{{ me.email }}
+        </p>
+      </div>
+      <div class="profile-status">
+        <span class="status-dot"></span> {{ 'activeMember' | t }}
+      </div>
+    </div>
+    <div class="account-actions">
+      <a class="button button-quiet" routerLink="/account/change-password">{{ 'changePassword' | t }} <span>↗</span></a>
+    </div>
+    <div class="profile-bottom">
+      <div>
+        <span class="detail-label">{{ 'accountNumber' | t }}</span><b>#{{ me.user_id.toString().padStart(4, '0') }}</b>
+      </div>
+      <div>
+        <span class="detail-label">{{ 'yourRole' | t }}</span><b>{{ me.role === 'teacher' ? ('teacherRole' | t) : ('studentRole' | t) }}</b>
+      </div>
+      <div>
+        <span class="detail-label">{{ 'hereTo' | t }}</span><b>{{ 'learnSomething' | t }}</b>
+      </div>
+    </div>
+  </article>
+  @if (me.role === 'teacher') {
+  <div class="members-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span> {{ 'community' | t }}
+      </div>
+      <h2>
+        {{ 'communityHead' | t }} <em>{{ 'communityAccent' | t }}</em>
+      </h2>
+    </div>
+    <span>{{ 'accountCount' | t:accounts.length }}</span>
+  </div>
+  <div class="members-list">
+    @for (account of accounts; track account.user_id) {
+    <div class="member-row">
+      <span class="member-avatar" [class.teacher-avatar]="account.role === 'teacher'">{{ initials(account) }}</span><span class="member-name"><b>{{ name(account) }}</b><small>&#64;{{ account.username }} &nbsp;·&nbsp;{{ account.email }}</small></span><span class="member-role">{{ roleLabels[account.role] | t }}</span><span class="member-id">#{{ account.user_id.toString().padStart(4, '0') }}</span>
+    </div>
+    }
+  </div>
+  }
+  }
+  <div class="accounts-note">
+    <span>✳</span>
+    <p>
+      {{ 'accountsNote' | t }}
+    </p>
+  </div>
+</section>

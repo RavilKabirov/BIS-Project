@@ -1,0 +1,60 @@
+<header class="topbar">
+  <a class="brand" routerLink="/" [attr.aria-label]="'basisHome' | t">
+    <span class="brand-mark">b.</span><span>basis<span class="brand-dot">.</span></span>
+  </a>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+      {{ 'overview' | t }}
+    </a>
+    @if (auth.user?.role === 'student'){
+    <a routerLink="/tests" routerLinkActive="active">
+      {{ 'myTests' | t }}
+    </a>
+    <a routerLink="/achievements" routerLinkActive="active">
+      {{ 'achievements' | t }}
+    </a>
+    <a routerLink="/level-assessment" routerLinkActive="active">
+      {{ 'findMyLevel' | t }}
+    </a>
+    }
+    @if (auth.user?.role === 'teacher') {
+    <a routerLink="/teacher/tests" routerLinkActive="active">
+      {{ 'myTests' | t }}
+    </a>
+    <a routerLink="/teacher/tests/create" routerLinkActive="active">
+      {{ 'createTest' | t }}
+    </a>
+    }
+    @if (auth.isLoggedIn) {
+      <a routerLink="/materials" routerLinkActive="active">{{ 'materials' | t }}</a>
+    }
+    <a routerLink="/accounts" routerLinkActive="active">
+      {{ 'accounts' | t }}
+    </a>
+  </nav>
+  <div class="nav-right">
+    <select #language class="language-select" [attr.aria-label]="'language' | t"
+      [value]="i18n.locale()" (change)="i18n.setLocale(language.value)">
+      <option value="ru" lang="ru">Русский</option>
+      <option value="en" lang="en">English</option>
+      <option value="kk" lang="kk">Қазақша</option>
+    </select>
+    @if (auth.isLoggedIn) { <span class="nav-user">{{ auth.user?.username }}</span>
+    <button class="button button-quiet button-small" (click)="logout()">
+      {{ 'logOut' | t }}<span>↗</span>
+    </button>
+    }
+    @else {
+    <a class="button button-dark button-small" routerLink="/login">
+      {{ 'signIn' | t }}<span>↗</span>
+    </a>
+    }
+  </div>
+</header>
+<main>
+  <router-outlet />
+</main>
+<footer>
+  <span>basis<span class="brand-dot">.</span> &nbsp; {{ 'footerLine' | t }}</span>
+  <span>{{ 'footerPeople' | t }} &nbsp;·&nbsp; 2026</span>
+</footer>

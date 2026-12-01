@@ -1,0 +1,143 @@
+.level-check-page>.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.level-check-heading {
+  margin: 12px 0 25px;
+}
+
+.level-check-heading h1 {
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -1.2px;
+  margin: 13px 0 7px;
+}
+
+.level-check-heading h1 em {
+  color: #759080;
+}
+
+.level-check-heading p,
+.level-check-note,
+.level-submit-row>span {
+  color: #89948c;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.level-check-note {
+  padding: 12px 15px;
+  margin-bottom: 13px;
+  background: #f3f6f1;
+  border: 1px solid var(--line);
+}
+
+.level-question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.level-question-card {
+  padding: 20px 22px;
+  background: #fbfcf9;
+  border: 1px solid var(--line);
+}
+
+.level-question-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #89948c;
+  font-size: 8px;
+  letter-spacing: .8px;
+}
+
+.level-question-card h2 {
+  font: 500 18px 'Playfair Display',serif;
+  margin: 13px 0;
+}
+
+.level-option-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.level-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #e5e9e3;
+  color: #637267;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.level-option:hover,
+.level-option-selected {
+  border-color: #96aa98;
+  background: #f3f6f1;
+}
+
+.level-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.level-option-dot {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border: 1px solid #b8c2b9;
+  border-radius: 50%;
+}
+
+.level-option-selected .level-option-dot {
+  border: 4px solid #63806c;
+}
+
+.level-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.level-result-card {
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 42px 30px;
+  text-align: center;
+  background: #fbfcf9;
+  border: 1px solid var(--line);
+}
+
+.level-result-icon {
+  display: block;
+  color: #b98d68;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.level-result-card h2 {
+  margin: 14px 0 8px;
+  color: #526a5a;
+  font: 500 32px 'Playfair Display',serif;
+}
+
+.level-result-card p {
+  color: #89948c;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 0 0 19px;
+}
+
+@media (max-width: 760px) {
+  .level-check-heading h1 { font-size: 31px; }
+  .level-option-list { grid-template-columns: 1fr; }
+  .level-submit-row { align-items: flex-start; flex-direction: column; }
+}

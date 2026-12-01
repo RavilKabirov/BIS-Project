@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "newProjectRoot": "projects",
+  "projects": { "bis-frontend": { "projectType": "application", "root": "", "sourceRoot": "src", "architect": { "build": { "builder": "@angular-devkit/build-angular:application", "options": { "outputPath": "dist/bis-frontend", "index": "src/index.html", "browser": "src/main.ts", "polyfills": ["zone.js"], "tsConfig": "tsconfig.app.json", "styles": ["src/styles.css"], "optimization": { "scripts": true, "styles": true, "fonts": { "inline": false } } }, "configurations": { "production": { "outputHashing": "all" } } }, "serve": { "builder": "@angular-devkit/build-angular:dev-server", "options": { "buildTarget": "bis-frontend:build" } } } } },
+  "version": 1,
+  "cli": {
+    "analytics": "403e4385-f25c-43e7-bfef-48f61c3a812f"
+  }
+}
